@@ -16,7 +16,7 @@
 <form id="aplicar" novalidate><noscript>Activa JavaScript o escríbeme por WhatsApp: +57 320 865 2165.</noscript></form>
 </div></section></main>
 <footer class="s"><div class="in"><img src="img/logo.png" alt="Adriang" width="118" height="44"><p>Ceo Adriang. WhatsApp <a href="https://wa.me/573208652165">+57 320 865 2165</a></p>
-<p id="datos">Tratamiento de datos: usamos tu nombre, WhatsApp, correo, Instagram y respuestas solo para evaluar tu aplicación y contactarte sobre la mentoría o la academia. No los vendemos. Puedes pedir que los corrijamos o borremos escribiendo a ese WhatsApp.</p>
+<p id="datos">Tratamiento de datos: usamos tu nombre, WhatsApp, correo, Instagram y respuestas solo para evaluar tu aplicación y contactarte sobre la mentoría o la academia. Se guardan a medida que respondes, aunque no termines la aplicación. No los vendemos. Puedes pedir que los corrijamos o borremos escribiendo a ese WhatsApp.</p>
 <p>Las marcas y logos son de sus dueños y aparecen porque usamos sus herramientas. Esta página no es de TikTok ni de Meta, ni está avalada por ellos.</p></div></footer>
 <script src="config.js"></script>
 <script>{
@@ -54,7 +54,7 @@ function draw(foco){
    el('input',{className:'hp',id:'web',type:'text',tabIndex:-1,autocomplete:'off','aria-hidden':'true'}));
  }else if(p.id==='tu')F.append(el('div',{className:'c'},el('span',{},'Tu edad'),el('div',{className:'ed',role:'group','aria-label':'Tu edad'},...ops('edad',EDAD))),campo('ocupacion','A qué te dedicas hoy',{placeholder:'Por ejemplo, trabajo en ventas'}),el('div',{className:'c'},el('span',{},'Cuánto ganas hoy al mes, en dólares'),el('div',{className:'ed',role:'group','aria-label':'Cuánto ganas hoy al mes, en dólares'},...ops('ingresos',INGRESOS))));
  else if(p.x)F.append(el('div',{className:'c'},el('textarea',{id:p.id,maxLength:600,value:S.d[p.id]||'',placeholder:p.x,'aria-label':p.q,oninput(e){S.d[p.id]=e.target.value;e.target.removeAttribute('aria-invalid');save()}})));
- else F.append(el('div',{role:'group','aria-label':p.q},...ops(p.id,p.o,p.fin?null:()=>p.id==='inversion'&&noPasa()?enviar():setTimeout(()=>{S.i++;save();draw(1)},160))));
+ else F.append(el('div',{role:'group','aria-label':p.q},...ops(p.id,p.o,p.fin?null:()=>p.id==='inversion'&&noPasa()?enviar():setTimeout(()=>{S.i++;save();draw(1);avance()},160))));
  if(p.fin)F.append(el('label',{className:'ok',style:'margin-top:16px'},el('input',{type:'checkbox',id:'compromiso',checked:!!S.d.compromiso,onchange(e){S.d.compromiso=e.target.checked;save()}}),el('span',{},'Si agendo, me comprometo a conectarme puntual y desde un sitio tranquilo.')));
  F.append(err);
  if(!p.o||p.fin||S.d[p.id])F.append(el('button',{type:'submit',className:'btn',id:'seguir'},p.fin?'Enviar mi aplicación':'Continuar'));
@@ -71,13 +71,27 @@ const falta=()=>{const id=P[S.i].id;
 F.onsubmit=async e=>{e.preventDefault();const m=falta();
  if(m){err.textContent=m[1];const i=m[0]&&document.getElementById(m[0]);if(i){i.setAttribute('aria-invalid','true');i.focus()}return}
  const t=document.getElementById('web');if(t&&t.value)return;
- if(S.i<P.length-1){S.i++;save();draw(1);return}
+ if(S.i<P.length-1){S.i++;save();draw(1);avance();return}
  enviar()};
+// Se guarda desde que la persona completa sus datos y autoriza; antes no se guarda nada.
+const NOMBRES=['Datos de contacto','Edad, ocupación e ingresos','Dónde está hoy','Qué lo frena','Su meta','Horas al día','Cuándo empieza','Presupuesto de anuncios','Inversión','Decisión'];
+const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5')};
+let ultimo='';
+function avance(extra){
+ if(!S.d.acepto||v('nombre').length<3||!numero()||!/^\S+@\S+\.\S+$/.test(v('correo')))return Promise.resolve(false);
+ S.id=S.id||uuid();
+ const D={acepta_datos:true,nombre:v('nombre'),whatsapp:numero(),correo:v('correo'),pais:(PAISES.find(x=>x[0]===S.d.pais)||PAISES[0])[1]};
+ ['instagram','edad','ocupacion','ingresos','etapa','freno','meta','tiempo','inicio','anuncios','inversion','decide'].forEach(k=>{if(v(k))D[k]=v(k)});
+ Object.assign(D,{paso:S.i+1,quedo_en:`Se quedó en ${S.i+1} de ${P.length}: ${NOMBRES[S.i]}`,completo:false},extra);
+ const firma=JSON.stringify(D);if(!extra&&firma===ultimo)return Promise.resolve(true);ultimo=firma;
+ S.seq=(S.seq||0)+1;save();return guardarAvance(S.id,{...D,seq:S.seq})}
+const alSalir=()=>{if(S.i>0&&!S.fin)avance()};
+addEventListener('pagehide',alSalir);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')alSalir()});
 async function enviar(){
  F.querySelectorAll('button').forEach(b=>b.disabled=true);const b=document.getElementById('seguir');if(b)b.textContent='Enviando…';
- const pais=(PAISES.find(x=>x[0]===S.d.pais)||PAISES[0])[1],ok=!noPasa();
- const L={nombre:v('nombre'),whatsapp:numero(),correo:v('correo'),pais,instagram:v('instagram')||null,edad:S.d.edad,ocupacion:v('ocupacion'),ingresos:S.d.ingresos,etapa:S.d.etapa,freno:v('freno'),meta:v('meta'),tiempo:S.d.tiempo,inicio:S.d.inicio,anuncios:S.d.anuncios,inversion:S.d.inversion,decide:S.d.decide||null,califica:ok,acepta_datos:true,origen:'aplicacion'};
- S.g=await Promise.race([guardarLead(L),new Promise(r=>setTimeout(()=>r(false),7000))]);
+ const ok=!noPasa(),fin1=ok?'Terminó, falta agendar':'Terminó, fue a la academia';
+ const enviarYa=()=>Promise.race([avance({quedo_en:fin1,completo:true,califica:ok}),new Promise(r=>setTimeout(()=>r(false),5000))]);
+ S.g=await enviarYa()||await enviarYa();
  if(window.fbq)fbq('track',ok?'Lead':'SubmitApplication');
  S.fin=1;save();fin()}
 function fin(){
@@ -95,7 +109,7 @@ function fin(){
   ...(S.g?[]:[el('a',{className:'btn',href:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(resumen)}`,target:'_blank',rel:'noopener'},'Enviarme tus respuestas por WhatsApp')]));
  addEventListener('message',e=>{if(e.origin!=='https://calendly.com'||!e.data||!e.data.event)return;
   if(e.data.event==='calendly.page_height'&&e.data.payload){const x=parseInt(e.data.payload.height);if(x>400)c.style.height=x+'px'}
-  if(e.data.event==='calendly.event_scheduled'){if(window.fbq)fbq('track','Schedule');try{sessionStorage.removeItem(KEY)}catch(x){}setTimeout(()=>{location.href='preparate.html'},1800)}});
+  if(e.data.event==='calendly.event_scheduled'){if(window.fbq)fbq('track','Schedule');avance({quedo_en:'Agendó llamada',completo:true,califica:true,agendo:true});setTimeout(()=>{try{sessionStorage.removeItem(KEY)}catch(x){}location.href='preparate.html'},1800)}});
  h.focus({preventScroll:true});F.scrollIntoView()}
 S.fin?fin():draw();
 }</script></body></html>

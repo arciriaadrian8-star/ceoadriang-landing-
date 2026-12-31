@@ -18,6 +18,9 @@ async function guardarLead(lead){ // true si quedó guardado
   if(!CONFIG.supabaseUrl)return false;
   try{const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/mentoria_leads',{method:'POST',headers:{apikey:CONFIG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({...lead,utm:UTM})});return r.ok}catch(e){return false}
 }
+async function guardarAvance(id,datos){ // guarda o actualiza la aplicación, aunque quede a medias
+  try{const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/rpc/guardar_aplicacion',{method:'POST',keepalive:true,headers:{apikey:CONFIG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p:{...datos,utm:UTM}})});return r.ok}catch(e){return false}
+}
 const telefono=(v,pais)=>{const t=v.replace(/\D/g,'');return pais==='Colombia'&&/^3\d{9}$/.test(t)?'57'+t:t};
 document.addEventListener('DOMContentLoaded',()=>{
   const caja=(id,titulo)=>{const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);f.title=titulo;f.allowFullscreen=true;f.allow='encrypted-media; picture-in-picture; fullscreen';f.loading='lazy';d.append(f);return d};
