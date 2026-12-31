@@ -27,12 +27,12 @@ const P=[
  {id:'datos',q:'Tus datos',a:'Son 10 preguntas, unos 3 minutos. Leo cada aplicación.'},
  {id:'tu',q:'Cuéntame de ti'},
  {id:'etapa',q:'¿Dónde estás hoy con el dropshipping contra entrega?',o:['Gano más de US$ 1.000 al mes con dropshipping','Gano entre US$ 100 y US$ 1.000 al mes con dropshipping','Ya probé uno o más productos, pero no he tenido buenos resultados','Sé lo básico y cómo funciona, pero no he arrancado','No tengo idea de cómo funciona este modelo de negocio']},
- {id:'freno',q:'¿Qué has intentado hasta hoy y qué es lo que más te está frenando?',a:'Sé específico. Con esto preparo tu llamada.',x:'Por ejemplo: probé 3 productos, gasté US$ 200 en anuncios y las devoluciones se comieron la utilidad.'},
- {id:'meta',q:'¿Cuánto quieres que te quede al mes, en dólares, y por qué es importante para ti ahora?',x:'Por ejemplo: US$ 2.000 al mes para dejar mi trabajo antes de julio.'},
+ {id:'freno',q:'¿Qué has intentado hasta hoy y qué es lo que más te está frenando?',a:'Con pocas palabras basta.',x:'Por ejemplo: probé 3 productos, gasté US$ 200 en anuncios y las devoluciones se comieron la utilidad.'},
+ {id:'meta',q:'¿Cuánto quieres que te quede al mes, en dólares, y por qué es importante para ti ahora?',a:'Con pocas palabras basta.',x:'Por ejemplo: US$ 2.000 al mes para dejar mi trabajo antes de julio.'},
  {id:'tiempo',q:'¿Cuántas horas al día le puedes dedicar a tu tienda?',a:'Horas reales, contando tu trabajo o estudio.',o:['4 horas o más','2 a 3 horas','1 hora','Menos de 1 hora']},
  {id:'inicio',q:'Si encajamos, ¿cuándo puedes comenzar?',o:['Esta misma semana','En los próximos 15 días','En el próximo mes','Más adelante, por ahora estoy averiguando']},
  {id:'anuncios',q:'Aparte de la mentoría, ¿cuánto puedes invertir al mes en anuncios?',a:'Esta plata va directo a tu tienda, no a la mentoría.',o:['Más de US$ 1.000','Entre US$ 500 y US$ 1.000','Entre US$ 300 y US$ 500','Menos de US$ 300']},
- {id:'inversion',q:'¿Cuánto puedes invertir hoy en un acompañamiento 1\u00a0a\u00a01 si es el puente para llegar a US$ 3.000 a US$ 5.000 de utilidad al mes?',a:'Esa es la meta de trabajo, no una ganancia garantizada.',o:['Más de US$ 2.000','Entre US$ 1.400 y US$ 2.000','Entre US$ 500 y US$ 1.400',NO]},
+ {id:'inversion',q:'¿Cuánto puedes invertir hoy en un acompañamiento 1\u00a0a\u00a01 si es el puente para llegar a US$ 3.000 a US$ 5.000 de utilidad al mes?',a:'Esa es la meta de trabajo, no una ganancia garantizada.',o:['US$ 2.000 o más','Entre US$ 1.200 y US$ 2.000','Entre US$ 750 y US$ 1.200','Entre US$ 500 y US$ 750',NO]},
  {id:'decide',q:'Si en la llamada ves que es para ti, ¿puedes tomar la decisión ese día?',o:['Sí, decido por mi cuenta','Sí, y quien decide conmigo se conecta a la llamada','No, tendría que consultarlo después'],fin:1}];
 const noPasa=()=>S.d.inversion===NO;const F=document.getElementById('aplicar'),KEY='mentoria-aplicacion-4';let S={i:0,d:{}};
 try{const x=JSON.parse(sessionStorage.getItem(KEY));if(x&&x.d&&x.i>=0&&x.i<P.length)S=x}catch(e){}
@@ -65,7 +65,7 @@ function numero(){const p=PAISES.find(x=>x[0]===S.d.pais)||PAISES[0];let t=v('wh
 const falta=()=>{const id=P[S.i].id;
  if(id==='datos')return v('nombre').length<3?['nombre','Escribe tu nombre y apellido.']:!numero()?['whatsapp','Revisa tu número de WhatsApp y el país.']:!/^\S+@\S+\.\S+$/.test(v('correo'))?['correo','Revisa tu correo.']:!S.d.acepto?['acepto','Necesito tu autorización para poder escribirte.']:0;
  if(id==='tu')return !v('edad')?['','Elige tu edad.']:v('ocupacion').length<2?['ocupacion','Cuéntame a qué te dedicas.']:!v('ingresos')?['','Elige cuánto ganas al mes.']:0;
- if(P[S.i].x)return v(id).length<25?[id,'Cuéntame un poco más, con una o dos frases.']:0;
+ if(P[S.i].x)return !v(id)?[id,'Escribe tu respuesta, así sea corta.']:0;
  if(P[S.i].fin&&S.d[id]&&!S.d.compromiso)return['compromiso','Confirma tu compromiso con la llamada.'];
  return S.d[id]?0:['','Elige una opción.']};
 F.onsubmit=async e=>{e.preventDefault();const m=falta();
