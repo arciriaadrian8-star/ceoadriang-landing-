@@ -57,7 +57,7 @@ const B=(t,h,c)=>{const a=document.createElement('a');a.className=c;a.href=h;a.t
 function abrir(r){$('entrada').hidden=$('teaser').hidden=true;$('clase').hidden=false;$('hola').textContent=r.n?r.n+', aquí está tu clase':'Aquí está tu clase';
  const h=document.createElement('h2'),p=document.createElement('p'),d=document.createElement('div');p.className='soft';d.className='row';
  const wa='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hola Adrián, acabo de ver la clase gratis.'+(r.e?' Mi situación: '+r.e+'.':'')+' Tengo una pregunta: ');
- if(r.ok){h.textContent='¿Quieres que lo hagamos juntos?';p.textContent='En la mentoría 1 a 1 montamos tu tienda y revisamos estas cuentas cada semana. Responde 10 preguntas y, si tu perfil encaja, agendas la llamada. Si no es para ti, te lo digo.';d.append(B('Aplicar a la mentoría','aplicacion.html?utm_source=clase','btn'),B('Preguntarme por WhatsApp',wa,'btn alt'))}
+ if(r.ok){h.textContent='¿Quieres que lo hagamos juntos?';p.textContent='En la mentoría 1 a 1 montamos tu tienda y revisamos estas cuentas cada semana. Responde 10 preguntas y agenda la llamada. Si no es para ti, te lo digo.';d.append(B('Aplicar a la mentoría','aplicacion.html?utm_source=clase','btn'),B('Preguntarme por WhatsApp',wa,'btn alt'))}
  else{h.textContent='Tu siguiente paso: la academia';p.textContent='Con lo que tienes hoy, empieza en MakeDrop IA: clases en vivo, productos y herramientas de IA para montar tu tienda. La mentoría 1 a 1 puede venir después.';d.append(B('Ver la academia','https://makedrop.online/membresia?utm_source=clase','btn'),B('Preguntarme por WhatsApp',wa,'btn alt'))}
  $('paso').replaceChildren(h,p,d)}
 try{const r=JSON.parse(localStorage.getItem(K));if(r)abrir(r)}catch(e){}
