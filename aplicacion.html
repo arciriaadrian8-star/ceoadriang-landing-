@@ -11,7 +11,7 @@
 <nav><div><a data-sigue href="./" aria-label="Adriang, volver a la portada"><img src="img/logo.png" alt="Adriang" width="118" height="44"></a></div></nav>
 <main><section class="top"><div class="in apl">
 <div class="t"><h1>Aplica a la mentoría 1 a 1</h1><p class="s">Trabajo directo contigo, por eso reviso con quién. Responde con la verdad: si tu perfil encaja, agendas tu llamada aquí mismo.</p>
-<ol class="pasos"><li><b>1. Respondes 10 preguntas.</b> Unos 3 minutos.</li><li><b>2. Eliges la hora.</b> Solo si tu perfil encaja.</li><li><b>3. Hablamos 30 minutos.</b> Sobre tu caso y tus números.</li></ol>
+<ol class="pasos"><li><b>1. Respondes 10 preguntas.</b> Unos 3 minutos.</li><li><b>2. Eliges la hora.</b> Solo si tu perfil encaja.</li><li><b>3. Hablamos hasta 1 hora.</b> Sobre tu caso y tus números.</li></ol>
 <figure class="foto"><img src="img/llamada.jpg" alt="Llamada 1 a 1 con Nicolás, revisando su tienda en pantalla" width="1100" height="649"></figure></div>
 <form id="aplicar" novalidate><noscript>Activa JavaScript o escríbeme por WhatsApp: +57 320 865 2165.</noscript></form>
 </div></section></main>
@@ -87,10 +87,10 @@ function fin(){
   F.replaceChildren(h,el('p',{className:'s'},S.g?'Recibí tu aplicación. Prefiero decírtelo ahora que hacerte perder plata. Esto es lo que te falta:':'Prefiero decírtelo ahora que hacerte perder plata. Esto es lo que te falta:'),el('ul',{className:'hace falta'},...faltan.map(k=>el('li',{},FALTA[k].replace(/US\$ /g,'US$\u00a0')))),
    el('p',{className:'s'},'Mientras tanto, en la academia tienes clases en vivo y las herramientas de IA para arrancar.'),el('a',{className:'btn',href:CONFIG.academia},'Ver la academia'));
   h.focus({preventScroll:true});F.scrollIntoView();return}
- const u=new URL(CONFIG.agenda);Object.entries({name:v('nombre'),email:v('correo'),embed_type:'Inline',embed_domain:location.hostname,hide_gdpr_banner:1,primary_color:'1f63f0',...UTM}).forEach(([k,x])=>u.searchParams.set(k,x));
+ const u=new URL(CONFIG.agenda);Object.entries({name:v('nombre'),email:v('correo'),embed_type:'Inline',embed_domain:location.hostname,hide_gdpr_banner:1,a1:`Freno: ${v('freno')}\nMeta: ${v('meta')}\nEtapa: ${S.d.etapa}\nTiempo: ${S.d.tiempo}. Empieza: ${S.d.inicio}\nAnuncios: ${S.d.anuncios}. Mentoría: ${S.d.inversion}\nWhatsApp: +${numero()}`,primary_color:'1f63f0',...UTM}).forEach(([k,x])=>u.searchParams.set(k,x));
  const h=el('h2',{tabIndex:-1},`${n}, tu perfil encaja. Elige la hora de tu llamada`),c=el('iframe',{className:'cal',src:u.href,title:'Calendario para agendar tu llamada con Adrián'}),l=new URL(CONFIG.agenda);l.searchParams.set('name',v('nombre'));l.searchParams.set('email',v('correo'));
  const resumen=`Hola Adrián, soy ${v('nombre')}, de ${(PAISES.find(x=>x[0]===S.d.pais)||PAISES[0])[1]}. Mi aplicación no se guardó, aquí va:\n\n`+P.slice(2).map(p=>`${p.q}\n${v(p.id)}`).join('\n\n');
- F.replaceChildren(h,el('p',{className:'s'},'Es una videollamada de 30 minutos conmigo. Tu cupo queda separado cuando confirmas la hora.'),c,
+ F.replaceChildren(h,el('p',{className:'s'},'Es una videollamada conmigo de hasta 1 hora, por Google Meet. Tu cupo queda separado cuando confirmas la hora.'),c,
   el('p',{className:'ay'},'¿No carga el calendario? ',el('a',{href:l.href,target:'_blank',rel:'noopener'},'Ábrelo aquí'),'.'),
   ...(S.g?[]:[el('a',{className:'btn',href:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(resumen)}`,target:'_blank',rel:'noopener'},'Enviarme tus respuestas por WhatsApp')]));
  addEventListener('message',e=>{if(e.origin!=='https://calendly.com'||!e.data||!e.data.event)return;
