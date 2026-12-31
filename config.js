@@ -6,7 +6,7 @@ const CONFIG={
   supabaseUrl:'https://igamytklamsrylaykazs.supabase.co',supabaseKey:'sb_publishable_MZ3M7pIOu9eb5ZqTr8XEaQ_IsAMqFN9', // clave pública: solo permite enviar aplicaciones, no leerlas
   metaPixel:'',
   // Código del video de YouTube (oculto sirve). Vacío = el video no aparece.
-  videos:{clase:'',preparacion:'',nicolas:''},
+  videos:{aplicacion:'',clase:'',preparacion:'',nicolas:''},
   // Casos reales con permiso: {nombre:'',antes:'',ajuste:'',despues:'',video:''}
   casos:[
     {nombre:'Emilio, vende en Ecuador',antes:'nunca había vendido por internet.',ajuste:'buscamos producto en el nicho de salud.',despues:'encontró su primer producto ganador en los primeros 2 meses.',video:''},
@@ -21,6 +21,7 @@ async function guardarLead(lead){ // true si quedó guardado
 const telefono=(v,pais)=>{const t=v.replace(/\D/g,'');return pais==='Colombia'&&/^3\d{9}$/.test(t)?'57'+t:t};
 document.addEventListener('DOMContentLoaded',()=>{
   const caja=(id,titulo)=>{const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);f.title=titulo;f.allowFullscreen=true;f.allow='encrypted-media; picture-in-picture; fullscreen';f.loading='lazy';d.append(f);return d};
+  document.querySelectorAll('[data-con-video]').forEach(e=>{if(!CONFIG.videos[e.dataset.conVideo])e.remove()});
   document.querySelectorAll('[data-video]').forEach(e=>{const id=CONFIG.videos[e.dataset.video];id?e.replaceWith(caja(id,e.dataset.titulo)):e.remove()});
   const c=document.getElementById('casos');
   if(c)CONFIG.casos.forEach(k=>{const d=document.createElement('div'),h=document.createElement('h3');h.textContent=k.nombre;d.append(h);[['Antes: ',k.antes],['Qué ajustamos: ',k.ajuste],['Después: ',k.despues]].forEach(([a,b])=>{const p=document.createElement('p');p.className='soft';p.textContent=a+b;d.append(p)});if(k.video)d.append(caja(k.video,'Caso de '+k.nombre));c.append(d)});

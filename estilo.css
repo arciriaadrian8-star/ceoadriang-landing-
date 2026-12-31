@@ -55,3 +55,6 @@ dialog{border:0;border-radius:20px;padding:clamp(22px,4vw,36px);width:min(480px,
 .tarea{display:flex;gap:16px;align-items:flex-start;font-weight:400;font-size:17px;padding:18px 0;margin:0;border-top:1px solid var(--line);cursor:pointer}.tarea input{width:26px;height:26px;flex:none;accent-color:var(--blue)}.tarea b{display:block}
 @media(max-width:800px){.ley{grid-template-columns:1fr 1fr}}
 .blue #casos .soft{color:#fff}#casos{display:grid;gap:24px;margin-top:32px}#casos .soft{margin-bottom:6px}
+.agenda{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:14px;margin:18px 0 12px}
+.cifras{display:grid;gap:18px}.cifras div{border-left:5px solid var(--blue);padding-left:20px}.cifras b{display:block;font-size:clamp(32px,4vw,44px);line-height:1.1;font-weight:800}
+.dark #casos{margin-top:24px}
