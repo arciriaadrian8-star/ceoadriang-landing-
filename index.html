@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Poppins,Arial,sans-serif;color-scheme:dark;overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit}p{margin:0 0 14px;max-width:62ch}
 h1,h2,.num{font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;text-wrap:balance}
-h1{font-size:clamp(54px,7vw,96px);margin:0 0 18px}h2{font-size:clamp(42px,5.4vw,72px);margin:0 0 20px}h3{font-size:20px;line-height:1.3;margin:0 0 6px}
+h1{font-size:clamp(43px,5.2vw,68px);margin:0 0 18px}h2{font-size:clamp(42px,5.4vw,72px);margin:0 0 20px}h3{font-size:20px;line-height:1.3;margin:0 0 6px}
 .s{color:var(--soft)}.b{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
 .navy{background:var(--navy)}.blue{background:var(--blue)}.blue .s{color:#F1F5FF}
 nav{padding:10px max(5vw,18px);position:sticky;top:0;z-index:5;background:#080F28f2;border-bottom:1px solid #1d2c63}
@@ -26,7 +26,7 @@ nav img{height:44px;width:auto}
 .top{position:relative;padding:clamp(28px,4vw,60px) max(5vw,18px) clamp(56px,7vw,96px);background:radial-gradient(900px 600px at 82% 20%,#1F63F055,transparent 70%),radial-gradient(700px 500px at 0 90%,#1F63F02e,transparent 70%)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-areas:"t f" "g f";gap:26px clamp(32px,5vw,72px);align-items:start;grid-template-rows:auto 1fr}
 .t{grid-area:t}.g{grid-area:g}.f{grid-area:f}
-.t>p{font-size:19px;margin:0}
+.t>p{font-size:19px;margin:0}.t b{color:#fff}.t>.peq{font-size:14px;margin-top:10px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .foto{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .foto img{width:100%;height:100%;object-fit:cover}
@@ -63,8 +63,9 @@ input::placeholder{color:#8a9ac9}input[aria-invalid=true]{border-color:#FF9A9A}
 .nota{font-size:14px;color:var(--soft);margin-top:26px}
 /* IA */
 .ia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}.vs div{border-radius:16px;padding:20px;background:#0E1B45}.vs div+div{background:#fff;color:var(--navy)}.vs div+div .num{color:var(--blue)}.vs .num{font-size:clamp(36px,4.2vw,56px)}
-.seis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.seis img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%;height:auto}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:44px 0 24px}.vs div{border-radius:16px;padding:20px;background:#0E1B45}.vs div+div{background:#fff;color:var(--navy)}.vs div+div .num{color:var(--blue)}.vs .num{font-size:clamp(36px,4.2vw,56px)}
+.hace{margin:0 0 26px;padding:0;list-style:none}.hace li{padding:12px 0 12px 38px;border-top:1px solid #6FA2FF;font-weight:600;position:relative}.hace li::before{content:"";position:absolute;left:4px;top:17px;width:16px;height:9px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}.cer{width:100%;height:auto;border-radius:22px}
+.seis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.seis img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%;height:auto}
 /* Recibes */
 .rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 36px;margin-top:36px}.rec svg{width:44px;height:44px;margin-bottom:12px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rec p{margin:0}
 /* Adrián */
@@ -75,14 +76,14 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;
 .cta{text-align:center}.cta h2,.cta p{margin-inline:auto}.cta .btn{margin-top:10px}
 footer{padding:36px max(5vw,18px);font-size:14px}footer img{height:44px;margin-bottom:12px}
 @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "g";grid-template-rows:none}.f{max-width:620px;width:100%;margin:auto}.ia,.yo{grid-template-columns:minmax(0,1fr)}.yo .foto{max-width:400px}}
-@media(max-width:760px){.tres,.caso,.est{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:1fr 1fr;gap:28px 20px}.t{text-align:center}.t>p{font-size:17px}.logos ul{justify-content:center}}
+@media(max-width:760px){.tres,.caso,.est{grid-template-columns:minmax(0,1fr)}.seis{grid-template-columns:repeat(3,minmax(0,1fr))}.rec{grid-template-columns:1fr 1fr;gap:28px 20px}.t{text-align:center}.t>p{font-size:16px}.t>.peq{font-size:13px}.logos ul{justify-content:center}}
 @media(max-width:440px){.dos{grid-template-columns:minmax(0,1fr);gap:0}.seis{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <nav><div><a href="#inicio" aria-label="Adriang, inicio"><img src="img/logo.png" alt="Adriang" width="118" height="44"></a><a class="btn p" href="#aplicar">Aplicar ahora</a></div></nav>
 <main id="inicio">
 <section class="top"><div class="in hero">
-<div class="t"><h1>Aplica a la mentoría 1 a 1</h1><p class="s">Montamos tu tienda contra entrega, la lanzamos y la escalamos juntos. Responde 5 pasos y seguimos por WhatsApp.</p></div>
+<div class="t"><h1>El único programa en todo LATAM que te instala mi cerebro de IA y te lleva de 0 a vender</h1><p class="s"><b>El 70% de nuestros estudiantes empieza a vender en sus primeras 2 semanas.</b> En tu primer mes buscamos escalar un producto, con ventas mes a mes y no picos de unos días.</p><p class="s peq">Mentoría 1 a 1 de dropshipping. Dato de nuestros estudiantes, no garantiza tu resultado.</p></div>
 <form class="f" id="aplicar" novalidate><noscript>Activa JavaScript o escríbeme por WhatsApp: +57 320 865 2165.</noscript></form>
 <div class="g">
 <figure class="foto"><img src="img/llamada.jpg" alt="Llamada 1 a 1 con Nicolás, revisando su tienda en pantalla" width="1100" height="649"></figure>
@@ -96,12 +97,15 @@ footer{padding:36px max(5vw,18px);font-size:14px}footer img{height:44px;margin-b
 <div class="tres">
 <div><figure class="foto"><img loading="lazy" src="img/tienda.jpg" alt="Tienda de Nicolás en pantalla durante la llamada" width="800" height="496"></figure><h3>Montamos</h3><p class="s">Producto con margen, página y primera campaña, en llamada y sobre tu tienda.</p></div>
 <div><figure class="foto"><img loading="lazy" src="img/mensaje.jpg" alt="Mensaje de Nicolás: 18,03 millones de pesos y 130 pedidos, eso fue ayer" width="740" height="458"></figure><h3>Ajustamos</h3><p class="s">Me mandas cómo cerraste y decidimos qué anuncio se apaga y cuál sigue.</p></div>
-<div><figure class="foto"><img loading="lazy" src="img/pedidos.jpg" alt="Panel de Nicolás con 101 pedidos en un día" width="651" height="403"></figure><h3>Escalamos</h3><p class="s">Subimos presupuesto cuando ya queda utilidad en los pedidos entregados.</p></div></div>
+<div><figure class="foto"><img loading="lazy" src="img/panel-dia.jpg" alt="Panel de Nicolás con 101 pedidos en un día" width="655" height="404"></figure><h3>Escalamos</h3><p class="s">Subimos presupuesto cuando ya queda utilidad en los pedidos entregados.</p></div></div>
 <div class="caso"><div><b class="num">990</b>pedidos en sus primeros 17 días</div><div><b class="num">$136,1 M</b>en ventas, pesos colombianos</div><div><b class="num">7%</b>le quedó de utilidad, aproximadamente</div></div>
 <p class="nota">Es el caso de un estudiante, no una promesa de resultados. Los tuyos dependen de tu producto, tu presupuesto y tu ejecución.</p></div></section>
-<section class="b blue"><div class="in ia"><div><h2>La IA hace lo repetitivo. Tú decides.</h2><p class="s">Investigación, página, imágenes y anuncios con Claude y skills listas para usar. Así pruebas más productos con menos trabajo a mano.</p>
-<div class="vs"><div>Antes, dejar un producto listo para testear<b class="num" style="margin-top:8px">1 a 2 días</b></div><div>Hoy, con Claude y las skills<b class="num" style="margin-top:8px">Menos de 1 hora</b></div></div><a class="btn w" href="#aplicar">Aplicar ahora</a></div>
-<div class="seis"><img loading="lazy" src="img/ia1.jpg" alt="Imagen principal creada con IA" width="400" height="400"><img loading="lazy" src="img/ia2.jpg" alt="Beneficios del producto creados con IA" width="400" height="400"><img loading="lazy" src="img/ia3.jpg" alt="Antes y después creado con IA" width="400" height="400"><img loading="lazy" src="img/ia4.jpg" alt="Oferta creada con IA" width="400" height="400"><img loading="lazy" src="img/ia5.jpg" alt="Comparación creada con IA" width="400" height="400"><img loading="lazy" src="img/ia6.jpg" alt="Usos del producto creados con IA" width="400" height="400"></div></div></section>
+<section class="b blue"><div class="in"><div class="ia"><div><h2>Automatizamos el 90% de tu tienda</h2><p class="s">Desde investigar un producto ganador hasta crear los creativos. Te entregamos un cerebro de IA con mi conocimiento y con lo que funciona en mis tiendas y las de mis estudiantes en Colombia.</p>
+<ul class="hace"><li>Investiga y compara productos ganadores</li><li>Arma la página de venta</li><li>Crea las imágenes y los creativos</li><li>Ejecuta con mi experiencia, instalado en tu tienda online</li></ul>
+<a class="btn w" href="#aplicar">Aplica ya</a></div>
+<img loading="lazy" class="cer" src="img/cerebro.svg" alt="Ilustración: un cerebro de IA conectado a Claude ayuda a una persona joven a vender en su tienda de Shopify" width="1100" height="900"></div>
+<div class="vs"><div>Antes, dejar un producto listo para testear<b class="num" style="margin-top:8px">1 a 2 días</b></div><div>Hoy, con el cerebro de IA<b class="num" style="margin-top:8px">Menos de 1 hora</b></div></div>
+<div class="seis"><img loading="lazy" src="img/ia1.jpg" alt="Imagen principal creada con IA" width="400" height="400"><img loading="lazy" src="img/ia2.jpg" alt="Beneficios del producto creados con IA" width="400" height="400"><img loading="lazy" src="img/ia3.jpg" alt="Antes y después creado con IA" width="400" height="400"><img loading="lazy" src="img/ia4.jpg" alt="Oferta creada con IA" width="400" height="400"><img loading="lazy" src="img/ia5.jpg" alt="Comparación creada con IA" width="400" height="400"><img loading="lazy" src="img/ia6.jpg" alt="Usos del producto creados con IA" width="400" height="400"></div><p class="s" style="font-size:14px;margin:14px 0 0">Ejemplo de creativos hechos con IA para un producto.</p></div></section>
 <section class="b navy"><div class="in"><h2>Lo que recibes</h2><div class="rec">
 <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4"/></svg><h3>Llamadas 1 a 1</h3><p class="s">Sobre tu tienda y tus números. Todas quedan grabadas.</p></div>
 <div><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg><h3>Tienda lista en 7 días</h3><p class="s">La armamos juntos, con pago contra entrega.</p></div>
@@ -126,7 +130,7 @@ footer{padding:36px max(5vw,18px);font-size:14px}footer img{height:44px;margin-b
 const PAISES=[['CO','Colombia','57',10,10],['EC','Ecuador','593',9,9],['MX','México','52',10,10],['PE','Perú','51',9,9],['CL','Chile','56',9,9],['AR','Argentina','54',10,11],['GT','Guatemala','502',8,8],['PA','Panamá','507',7,8],['CR','Costa Rica','506',8,8],['VE','Venezuela','58',10,10],['BO','Bolivia','591',8,8],['PY','Paraguay','595',9,9],['UY','Uruguay','598',8,8],['DO','Rep. Dominicana','1',10,10],['SV','El Salvador','503',8,8],['HN','Honduras','504',8,8],['NI','Nicaragua','505',8,8],['US','Estados Unidos','1',10,10],['ES','España','34',9,9],['XX','Otro país','',10,15]];
 const EDAD=['18 a 24','25 a 29','30 a 39','40 a 49','50 o más'];
 const P=[
- {id:'datos',q:'Tus datos',a:'Te escribo a este WhatsApp.'},
+ {id:'datos',q:'Tus datos',a:'Son 5 pasos y al final hablas conmigo por WhatsApp.'},
  {id:'tu',q:'Cuéntame de ti'},
  {id:'etapa',q:'¿Dónde estás hoy con el dropshipping contra entrega?',o:['Gano más de US$ 1.000 al mes con dropshipping','Gano entre US$ 100 y US$ 1.000 al mes con dropshipping','Ya probé uno o más productos, pero no he tenido buenos resultados','Sé lo básico y cómo funciona, pero no he arrancado','No tengo idea de cómo funciona este modelo de negocio']},
  {id:'inversion',q:'¿Cuánto estarías dispuesto a invertir si supieras que el acompañamiento 1 a 1 es el puente para llegar a US$ 3.000 a US$ 5.000 de utilidad al mes con dropshipping?',a:'Esa es la meta de trabajo, no una ganancia garantizada. Valores en pesos colombianos.',o:['Más de $7.000.000 (US$ 2.000), no voy a dejar pasar la oportunidad','Entre $5.000.000 y $7.000.000 (US$ 1.400 a US$ 2.000)','Entre $2.500.000 y $5.000.000 (US$ 700 a US$ 1.400)','Menos de $2.500.000 (US$ 700) y no puedo conseguirlos']},
