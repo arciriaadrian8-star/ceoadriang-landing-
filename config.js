@@ -1,7 +1,7 @@
 // Lo único que se edita en este sitio. Los cambios aplican en todas las páginas.
 const CONFIG={
   whatsapp:'573208652165',
-  agenda:'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ31-UU3Xp1vlkYrnx_w63-8SjVmEi7_COtVmFXQgpHYMQ0VSu-8x7UU9Z0Ez2f3NrYYw0qcD4Rs',
+  agenda:'https://calendly.com/arciriaadrian8/30min',
   academia:'https://makedrop.online/membresia?utm_source=mentoria&utm_medium=formulario',
   supabaseUrl:'https://igamytklamsrylaykazs.supabase.co',supabaseKey:'sb_publishable_MZ3M7pIOu9eb5ZqTr8XEaQ_IsAMqFN9', // clave pública: solo permite enviar aplicaciones, no leerlas
   metaPixel:'',

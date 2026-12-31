@@ -1,1 +1,101 @@
-<!DOCTYPE html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mentoría 1 a 1 | Ceo Adriang</title><link rel="canonical" href="https://ceoadriang.online/"><script>location.replace('./'+location.search+(location.hash||'#aplicar'))</script></head><body><a href="./#aplicar">Ir a la aplicación</a></body></html>
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplica a la mentoría 1 a 1 | Ceo Adriang</title>
+<meta name="description" content="Aplica a la mentoría 1 a 1 de dropshipping contra entrega. Montamos tu tienda, lanzamos y escalamos juntos.">
+<meta name="theme-color" content="#080F28">
+<meta property="og:title" content="Aplica a la mentoría 1 a 1 | Ceo Adriang"><meta property="og:description" content="Montamos tu tienda contra entrega, la lanzamos y la escalamos juntos."><meta property="og:image" content="https://ceoadriang.online/img/og.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="mentoria.css"></head><body>
+<nav><div><a data-sigue href="./" aria-label="Adriang, volver a la portada"><img src="img/logo.png" alt="Adriang" width="118" height="44"></a></div></nav>
+<main><section class="top"><div class="in apl">
+<div class="t"><h1>Aplica a la mentoría 1 a 1</h1><p class="s">Trabajo directo contigo, por eso reviso con quién. Responde con la verdad: si tu perfil encaja, agendas tu llamada aquí mismo.</p>
+<ol class="pasos"><li><b>1. Respondes 10 preguntas.</b> Unos 3 minutos.</li><li><b>2. Eliges la hora.</b> Solo si tu perfil encaja.</li><li><b>3. Hablamos 30 minutos.</b> Sobre tu caso y tus números.</li></ol>
+<figure class="foto"><img src="img/llamada.jpg" alt="Llamada 1 a 1 con Nicolás, revisando su tienda en pantalla" width="1100" height="649"></figure></div>
+<form id="aplicar" novalidate><noscript>Activa JavaScript o escríbeme por WhatsApp: +57 320 865 2165.</noscript></form>
+</div></section></main>
+<footer class="s"><div class="in"><img src="img/logo.png" alt="Adriang" width="118" height="44"><p>Ceo Adriang. WhatsApp <a href="https://wa.me/573208652165">+57 320 865 2165</a></p>
+<p id="datos">Tratamiento de datos: usamos tu nombre, WhatsApp, correo, Instagram y respuestas solo para evaluar tu aplicación y contactarte sobre la mentoría o la academia. No los vendemos. Puedes pedir que los corrijamos o borremos escribiendo a ese WhatsApp.</p>
+<p>Las marcas y logos son de sus dueños y aparecen porque usamos sus herramientas. Esta página no es de TikTok ni de Meta, ni está avalada por ellos.</p></div></footer>
+<script src="config.js"></script>
+<script>{
+const PAISES=[['CO','Colombia','57',10,10],['EC','Ecuador','593',9,9],['MX','México','52',10,10],['PE','Perú','51',9,9],['CL','Chile','56',9,9],['AR','Argentina','54',10,11],['GT','Guatemala','502',8,8],['PA','Panamá','507',7,8],['CR','Costa Rica','506',8,8],['VE','Venezuela','58',10,10],['BO','Bolivia','591',8,8],['PY','Paraguay','595',9,9],['UY','Uruguay','598',8,8],['DO','Rep. Dominicana','1',10,10],['SV','El Salvador','503',8,8],['HN','Honduras','504',8,8],['NI','Nicaragua','505',8,8],['US','Estados Unidos','1',10,10],['ES','España','34',9,9],['XX','Otro país','',10,15]];
+const EDAD=['18 a 24','25 a 29','30 a 39','40 a 49','50 o más'],INGRESOS=['Menos de US$ 500','US$ 500 a 1.000','US$ 1.000 a 2.000','Más de US$ 2.000'];
+// no: respuestas que no abren el calendario
+const P=[
+ {id:'datos',q:'Tus datos',a:'Son 10 preguntas, unos 3 minutos. Leo cada aplicación.'},
+ {id:'tu',q:'Cuéntame de ti'},
+ {id:'etapa',q:'¿Dónde estás hoy con el dropshipping contra entrega?',o:['Gano más de US$ 1.000 al mes con dropshipping','Gano entre US$ 100 y US$ 1.000 al mes con dropshipping','Ya probé uno o más productos, pero no he tenido buenos resultados','Sé lo básico y cómo funciona, pero no he arrancado','No tengo idea de cómo funciona este modelo de negocio']},
+ {id:'freno',q:'¿Qué has intentado hasta hoy y qué es lo que más te está frenando?',a:'Sé específico. Con esto preparo tu llamada.',x:'Por ejemplo: probé 3 productos, gasté US$ 200 en anuncios y las devoluciones se comieron la utilidad.'},
+ {id:'meta',q:'¿Cuánto quieres que te quede al mes, en dólares, y por qué es importante para ti ahora?',x:'Por ejemplo: US$ 2.000 al mes para dejar mi trabajo antes de julio.'},
+ {id:'tiempo',q:'¿Cuántas horas al día le puedes dedicar a tu tienda?',a:'Horas reales, contando tu trabajo o estudio.',o:['4 horas o más','2 a 3 horas','1 hora','Menos de 1 hora'],no:3},
+ {id:'inicio',q:'Si encajamos, ¿cuándo puedes comenzar?',o:['Esta misma semana','En los próximos 15 días','En el próximo mes','Más adelante, por ahora estoy averiguando'],no:3},
+ {id:'anuncios',q:'Aparte de la mentoría, ¿cuánto puedes invertir al mes en anuncios?',a:'Esta plata va directo a tu tienda, no a la mentoría.',o:['Más de US$ 1.000','Entre US$ 500 y US$ 1.000','Entre US$ 300 y US$ 500','Menos de US$ 300'],no:3},
+ {id:'inversion',q:'¿Cuánto puedes invertir hoy en un acompañamiento 1\u00a0a\u00a01 si es el puente para llegar a US$ 3.000 a US$ 5.000 de utilidad al mes?',a:'Esa es la meta de trabajo, no una ganancia garantizada.',o:['Más de US$ 2.000','Entre US$ 1.400 y US$ 2.000','Entre US$ 700 y US$ 1.400','Menos de US$ 700'],no:2},
+ {id:'decide',q:'Si en la llamada ves que es para ti, ¿puedes tomar la decisión ese día?',o:['Sí, decido por mi cuenta','Sí, y quien decide conmigo se conecta a la llamada','No, tendría que consultarlo después'],no:2,fin:1}];
+const FALTA={tiempo:'Necesitas al menos una hora al día. Con menos, la tienda no avanza y perderías tu inversión.',inicio:'La mentoría empieza apenas entras. Aplica cuando estés listo para comenzar en los próximos 30 días.',anuncios:'Necesitas al menos US$ 300 al mes para anuncios, aparte de la mentoría. Sin eso no podemos probar productos.',inversion:'Hoy el acompañamiento 1 a 1 pide una inversión mayor a la que tienes disponible. No te endeudes para entrar.',decide:'Habla primero con quien decide contigo. Cuando se puedan conectar los dos a la llamada, vuelve a aplicar.'};
+const noPasa=()=>P.filter(p=>p.no!==undefined&&p.o.indexOf(S.d[p.id])>=p.no).map(p=>p.id);
+const F=document.getElementById('aplicar'),KEY='mentoria-aplicacion-4';let S={i:0,d:{}};
+try{const x=JSON.parse(sessionStorage.getItem(KEY));if(x&&x.d&&x.i>=0&&x.i<P.length)S=x}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const x in p)x in e?e[x]=p[x]:e.setAttribute(x,p[x]);e.append(...k);return e};
+if(CONFIG.metaPixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CONFIG.metaPixel);fbq('track','PageView')}
+const err=el('p',{className:'er',role:'alert',id:'err'});
+const campo=(id,t,p,nota)=>el('div',{className:'c'},el('label',{htmlFor:id},t,...(nota?[' ',el('small',{},nota)]:[])),el('input',{id,type:'text',maxLength:120,value:S.d[id]||'',oninput(e){S.d[id]=e.target.value;e.target.removeAttribute('aria-invalid');save()},...p}));
+const ops=(id,o,cb)=>o.map(x=>el('button',{type:'button',className:'op','aria-pressed':String(S.d[id]===x),onclick(e){S.d[id]=x;save();e.currentTarget.parentNode.querySelectorAll('.op').forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));err.textContent='';if(cb)cb()}},x.replace(/US\$ /g,'US$\u00a0')));
+function draw(foco){
+ const p=P[S.i],h=el('h2',{tabIndex:-1},p.q.replace(/US\$ /g,'US$\u00a0'));err.textContent='';
+ F.replaceChildren(el('div',{className:'av'},...(S.i?[el('button',{type:'button',className:'at','aria-label':'Volver al paso anterior',onclick(){S.i--;save();draw(1)}},'‹')]:[]),el('span',{},`Paso ${S.i+1} de ${P.length}`),el('i',{'aria-hidden':'true'},el('b',{style:`width:${(S.i+1)/P.length*100}%`}))),h);
+ if(p.a)F.append(el('p',{className:'ay'},p.a));
+ if(p.id==='datos'){
+  const pais=el('select',{id:'pais','aria-label':'País del WhatsApp',onchange(e){S.d.pais=e.target.value;save()}},...PAISES.map(x=>el('option',{value:x[0]},x[2]?`${x[1]} +${x[2]}`:x[1])));pais.value=S.d.pais=S.d.pais||'CO';
+  const tel=campo('whatsapp','WhatsApp',{type:'tel',inputMode:'tel',autocomplete:'tel-national',maxLength:24,placeholder:'300 123 4567'}),w=el('div',{className:'tel'});tel.append(w);w.append(pais,tel.querySelector('input'));
+  F.append(campo('nombre','Nombre y apellido',{autocomplete:'name'}),tel,el('div',{className:'dos'},campo('correo','Correo',{type:'email',autocomplete:'email',autocapitalize:'none',placeholder:'tu@correo.com'}),campo('instagram','Instagram',{autocapitalize:'none',autocomplete:'off',placeholder:'@tuusuario'},'si tienes')),
+   el('label',{className:'ok'},el('input',{type:'checkbox',id:'acepto',checked:!!S.d.acepto,onchange(e){S.d.acepto=e.target.checked;save()}}),el('span',{},'Autorizo que me contacten por WhatsApp y correo, y el ',el('a',{href:'#datos'},'tratamiento de mis datos'),'.')),
+   el('input',{className:'hp',id:'web',type:'text',tabIndex:-1,autocomplete:'off','aria-hidden':'true'}));
+ }else if(p.id==='tu')F.append(el('div',{className:'c'},el('span',{},'Tu edad'),el('div',{className:'ed',role:'group','aria-label':'Tu edad'},...ops('edad',EDAD))),campo('ocupacion','A qué te dedicas hoy',{placeholder:'Por ejemplo, trabajo en ventas'}),el('div',{className:'c'},el('span',{},'Cuánto ganas hoy al mes, en dólares'),el('div',{className:'ed',role:'group','aria-label':'Cuánto ganas hoy al mes, en dólares'},...ops('ingresos',INGRESOS))));
+ else if(p.x)F.append(el('div',{className:'c'},el('textarea',{id:p.id,maxLength:600,value:S.d[p.id]||'',placeholder:p.x,'aria-label':p.q,oninput(e){S.d[p.id]=e.target.value;e.target.removeAttribute('aria-invalid');save()}})));
+ else F.append(el('div',{role:'group','aria-label':p.q},...ops(p.id,p.o,p.fin?null:()=>setTimeout(()=>{S.i++;save();draw(1)},160))));
+ if(p.fin)F.append(el('label',{className:'ok',style:'margin-top:16px'},el('input',{type:'checkbox',id:'compromiso',checked:!!S.d.compromiso,onchange(e){S.d.compromiso=e.target.checked;save()}}),el('span',{},'Si agendo, me comprometo a conectarme puntual y desde un sitio tranquilo.')));
+ F.append(err);
+ if(!p.o||p.fin||S.d[p.id])F.append(el('button',{type:'submit',className:'btn',id:'seguir'},p.fin?'Enviar mi aplicación':'Continuar'));
+ if(foco){h.focus({preventScroll:true});if(F.getBoundingClientRect().top<0)F.scrollIntoView()}
+}
+const v=k=>String(S.d[k]||'').trim();
+function numero(){const p=PAISES.find(x=>x[0]===S.d.pais)||PAISES[0];let t=v('whatsapp').replace(/\D/g,'').replace(/^00/,'');if(p[2]&&t.startsWith(p[2])&&t.length>=p[2].length+p[3])t=t.slice(p[2].length);if(p[0]!=='XX')t=t.replace(/^0/,'');return t.length>=p[3]&&t.length<=p[4]?p[2]+t:''}
+const falta=()=>{const id=P[S.i].id;
+ if(id==='datos')return v('nombre').length<3?['nombre','Escribe tu nombre y apellido.']:!numero()?['whatsapp','Revisa tu número de WhatsApp y el país.']:!/^\S+@\S+\.\S+$/.test(v('correo'))?['correo','Revisa tu correo.']:!S.d.acepto?['acepto','Necesito tu autorización para poder escribirte.']:0;
+ if(id==='tu')return !v('edad')?['','Elige tu edad.']:v('ocupacion').length<2?['ocupacion','Cuéntame a qué te dedicas.']:!v('ingresos')?['','Elige cuánto ganas al mes.']:0;
+ if(P[S.i].x)return v(id).length<25?[id,'Cuéntame un poco más, con una o dos frases.']:0;
+ if(P[S.i].fin&&S.d[id]&&!S.d.compromiso)return['compromiso','Confirma tu compromiso con la llamada.'];
+ return S.d[id]?0:['','Elige una opción.']};
+F.onsubmit=async e=>{e.preventDefault();const m=falta();
+ if(m){err.textContent=m[1];const i=m[0]&&document.getElementById(m[0]);if(i){i.setAttribute('aria-invalid','true');i.focus()}return}
+ const t=document.getElementById('web');if(t&&t.value)return;
+ if(S.i<P.length-1){S.i++;save();draw(1);return}
+ const b=document.getElementById('seguir');b.disabled=true;b.textContent='Enviando…';
+ const pais=(PAISES.find(x=>x[0]===S.d.pais)||PAISES[0])[1],ok=!noPasa().length;
+ const L={nombre:v('nombre'),whatsapp:numero(),correo:v('correo'),pais,instagram:v('instagram')||null,edad:S.d.edad,ocupacion:v('ocupacion'),ingresos:S.d.ingresos,etapa:S.d.etapa,freno:v('freno'),meta:v('meta'),tiempo:S.d.tiempo,inicio:S.d.inicio,anuncios:S.d.anuncios,inversion:S.d.inversion,decide:S.d.decide,califica:ok,acepta_datos:true,origen:'aplicacion'};
+ S.g=await Promise.race([guardarLead(L),new Promise(r=>setTimeout(()=>r(false),7000))]);
+ if(window.fbq)fbq('track',ok?'Lead':'SubmitApplication');
+ S.fin=1;save();fin()};
+function fin(){
+ const faltan=noPasa(),n=v('nombre').split(' ')[0];F.parentNode.classList.add('listo');
+ if(faltan.length){
+  const h=el('h2',{tabIndex:-1},`${n}, todavía no es el momento de la mentoría`);
+  F.replaceChildren(h,el('p',{className:'s'},S.g?'Recibí tu aplicación. Prefiero decírtelo ahora que hacerte perder plata. Esto es lo que te falta:':'Prefiero decírtelo ahora que hacerte perder plata. Esto es lo que te falta:'),el('ul',{className:'hace falta'},...faltan.map(k=>el('li',{},FALTA[k].replace(/US\$ /g,'US$\u00a0')))),
+   el('p',{className:'s'},'Mientras tanto, en la academia tienes clases en vivo y las herramientas de IA para arrancar.'),el('a',{className:'btn',href:CONFIG.academia},'Ver la academia'));
+  h.focus({preventScroll:true});F.scrollIntoView();return}
+ const u=new URL(CONFIG.agenda);Object.entries({name:v('nombre'),email:v('correo'),embed_type:'Inline',embed_domain:location.hostname,hide_gdpr_banner:1,primary_color:'1f63f0',...UTM}).forEach(([k,x])=>u.searchParams.set(k,x));
+ const h=el('h2',{tabIndex:-1},`${n}, tu perfil encaja. Elige la hora de tu llamada`),c=el('iframe',{className:'cal',src:u.href,title:'Calendario para agendar tu llamada con Adrián'}),l=new URL(CONFIG.agenda);l.searchParams.set('name',v('nombre'));l.searchParams.set('email',v('correo'));
+ const resumen=`Hola Adrián, soy ${v('nombre')}, de ${(PAISES.find(x=>x[0]===S.d.pais)||PAISES[0])[1]}. Mi aplicación no se guardó, aquí va:\n\n`+P.slice(2).map(p=>`${p.q}\n${v(p.id)}`).join('\n\n');
+ F.replaceChildren(h,el('p',{className:'s'},'Es una videollamada de 30 minutos conmigo. Tu cupo queda separado cuando confirmas la hora.'),c,
+  el('p',{className:'ay'},'¿No carga el calendario? ',el('a',{href:l.href,target:'_blank',rel:'noopener'},'Ábrelo aquí'),'.'),
+  ...(S.g?[]:[el('a',{className:'btn',href:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(resumen)}`,target:'_blank',rel:'noopener'},'Enviarme tus respuestas por WhatsApp')]));
+ addEventListener('message',e=>{if(e.origin!=='https://calendly.com'||!e.data||!e.data.event)return;
+  if(e.data.event==='calendly.page_height'&&e.data.payload){const x=parseInt(e.data.payload.height);if(x>400)c.style.height=x+'px'}
+  if(e.data.event==='calendly.event_scheduled'){if(window.fbq)fbq('track','Schedule');try{sessionStorage.removeItem(KEY)}catch(x){}setTimeout(()=>{location.href='preparate.html'},1800)}});
+ h.focus({preventScroll:true});F.scrollIntoView()}
+S.fin?fin():draw();
+}</script></body></html>
