@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepárate para tu llamada</title>
+<meta name="claude:search" content="Página para quien ya agendó una llamada de mentoría. Muestra cómo es el programa por dentro, un caso real, una lista de cuatro tareas y un botón para confirmar por WhatsApp. Azul marino y azul vivo. También: entrenamiento previo, página de confirmación, preparación de llamada.">
+<meta name="description" content="Entrenamiento previo a la llamada de la mentoría 1 a 1.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<section class="band dark"><div class="in center">
+<h1>Prepárate para tu llamada</h1>
+<p class="soft" style="font-size:19px;margin-bottom:28px">Mira esto antes de que hablemos. Así usamos el tiempo en tu tienda y no en explicarte cómo trabajo.</p>
+<div data-video="preparacion" data-titulo="Antes de tu llamada"></div>
+<a class="btn" data-wa href="https://wa.me/573208652165">Confirmar mi llamada por WhatsApp</a></div></section>
+<section class="band"><div class="in"><h2>Así es la mentoría por dentro</h2><ol class="steps">
+<li><b>Llamada de arranque</b><span class="soft">Definimos país, producto, presupuesto y horario. Sales con las tareas de la semana.</span></li>
+<li><b>Tu tienda en 7 días</b><span class="soft">La montamos juntos con MakeDrop IA: página, pagos contra entrega y confirmación por WhatsApp.</span></li>
+<li><b>Tu producto y campaña</b><span class="soft">Te quedan 3 productos validados con sus números. La campaña sale con un tope de pérdida acordado.</span></li>
+<li><b>Cada llamada</b><span class="soft">Abrimos tu tablero, miramos lo que quedó, apagamos lo que no da y salimos con una sola lista de tareas. Todo queda grabado.</span></li>
+<li><b>Entre llamadas</b><span class="soft">Me escribes por WhatsApp y te respondo en 24 horas hábiles.</span></li>
+<li><b>Para escalar</b><span class="soft">Subimos presupuesto solo cuando el tablero muestra utilidad en pedidos entregados.</span></li></ol></div></section>
+<section class="band blue"><div class="in center"><h2>El caso de Nicolás, con lo bueno y lo malo</h2><div data-video="nicolas" data-titulo="El caso de Nicolás"></div><p>Empezamos el 17 de noviembre. Al 3 de diciembre llevaba más de 135 millones en ventas y entre 9 y 10 millones de utilidad, cerca del 7%.</p>
+<p>Ahí terminaron las sesiones y siguió solo. El proveedor le subió el precio, cada venta le salió más cara en anuncios y le devolvieron más pedidos. El 17 de diciembre le quedaban unos 5 millones.</p>
+<p><b>No le faltaron ventas. Le faltó alguien mirando los números.</b></p><div id="casos"></div></div></section>
+<section class="band"><div class="in"><h2>Lo que casi todos me preguntan</h2><div class="three">
+<div><h3>“No tengo tiempo”</h3><p class="soft">Con una hora al día se avanza. La IA hace lo repetitivo y tú decides, revisas y ejecutas.</p></div>
+<div><h3>“Me da miedo perder”</h3><p class="soft">Puede pasar que un producto no funcione. Por eso cada prueba tiene un límite antes de empezar.</p></div>
+<div><h3>“Ya lo intenté”</h3><p class="soft">Trae lo que hiciste. Buscamos si falló el producto, la oferta, el anuncio o la página.</p></div>
+</div></div></section>
+<section class="band" style="background:#EFF2F9"><div class="in center"><h2>Cuatro cosas antes de conectarte</h2>
+<label class="tarea"><input type="checkbox" id="t1"><span><b>Haz tu cuenta</b>Usa la <a href="calculadora.html">calculadora</a>. Si aún no vendes, prueba con un producto que te guste.</span></label>
+<label class="tarea"><input type="checkbox" id="t2"><span><b>Escribe tu meta</b>Qué quieres que haya cambiado en 4 meses, y para qué.</span></label>
+<label class="tarea"><input type="checkbox" id="t3"><span><b>Avísale a quien decide contigo</b>Si decides con tu pareja, familia o socio, que se conecte.</span></label>
+<label class="tarea"><input type="checkbox" id="t4"><span><b>Ten clara tu inversión</b>En la llamada te digo el valor exacto. Si encaja y quieres empezar, ese mismo día separas tu cupo y recibes los accesos. Si no encaja, no pasa nada.</span></label>
+<div class="row"><a class="btn" data-wa href="https://wa.me/573208652165">Confirmar mi llamada por WhatsApp</a></div></div></section>
+<footer class="band dark"><div class="in soft"><p>Adrián, Ceo Adriang. WhatsApp <a href="https://wa.me/573208652165">+57 320 865 2165</a></p><p>Los resultados mostrados son de un estudiante y no son una promesa. Los tuyos dependen de tu producto, tu presupuesto y tu ejecución. Esta página no es de TikTok ni de Meta, ni está avalada por ellos.</p></div></footer>
+<script src="config.js"></script>
+<script>{const K='preparate',c=[...document.querySelectorAll('.tarea input')];let s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const T=['hice mi cuenta','escribí mi meta','avisé a quien decide conmigo','tengo clara mi inversión'];
+const wa=()=>{const h=T.filter((_,i)=>c[i].checked);document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hola Adrián, confirmo mi llamada de la mentoría. Ya vi el entrenamiento'+(h.length?'. Hecho: '+h.join(', '):'')+'.');a.target='_blank';a.rel='noopener'})};
+c.forEach(i=>{i.checked=!!s[i.id];i.onchange=()=>{s[i.id]=i.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}wa()}});wa()}</script></body></html>
